@@ -3,14 +3,18 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <!-- Brand Logo -->
-        <a href="#" class="flex items-center shrink-0 rounded-md py-1" aria-label="CV. Surya Terang Sejahtera">
+        <a href="#" class="flex items-center gap-2.5 shrink-0 rounded-md py-1" aria-label="CV. Surya Terang Sejahtera">
           <img
-            src="/logo.svg"
-            alt="CV. Surya Terang Sejahtera"
-            width="230"
-            height="44"
-            class="h-9 sm:h-10 w-auto"
+            src="/logo.png"
+            alt=""
+            width="40"
+            height="40"
+            class="h-10 w-10 object-contain shrink-0"
           />
+          <span class="font-extrabold text-brand-navy tracking-tight leading-tight text-sm sm:text-base">
+            <span class="sm:hidden">CV. STS</span>
+            <span class="hidden sm:inline">CV. Surya Terang Sejahtera</span>
+          </span>
         </a>
 
         <!-- Desktop Navigation -->

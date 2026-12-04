@@ -20,13 +20,13 @@
         </p>
       </div>
 
-      <!-- 4 Action Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Phone 1 -->
+      <!-- 3 Action Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Phone / WhatsApp -->
         <div class="bg-white text-brand-ink rounded-xl p-5 flex flex-col justify-between shadow-sm">
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              {{ t('contact.waPrimaryTitle') }}
+              {{ t('contact.waTitle') }}
             </p>
             <p class="mt-2 text-lg font-extrabold font-mono text-brand-navy">
               {{ company.phones[0].display }}
@@ -44,38 +44,6 @@
             </ContactButton>
             <ContactButton
               :href="telLink(company.phones[0].intl)"
-              variant="outline"
-              size="md"
-              icon="phone"
-              class="w-full"
-            >
-              {{ t('contact.callNow') }}
-            </ContactButton>
-          </div>
-        </div>
-
-        <!-- Phone 2 -->
-        <div class="bg-white text-brand-ink rounded-xl p-5 flex flex-col justify-between shadow-sm">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              {{ t('contact.waSecondaryTitle') }}
-            </p>
-            <p class="mt-2 text-lg font-extrabold font-mono text-brand-navy">
-              {{ company.phones[1].display }}
-            </p>
-            <p class="mt-1 text-sm text-slate-600">{{ company.contactPerson }}</p>
-          </div>
-          <div class="mt-5 grid grid-cols-2 gap-2">
-            <ContactButton
-              :href="waLink(company.phones[1].intl, t('hero.waGreeting'))"
-              variant="whatsapp"
-              size="md"
-              class="w-full"
-            >
-              WhatsApp
-            </ContactButton>
-            <ContactButton
-              :href="telLink(company.phones[1].intl)"
               variant="outline"
               size="md"
               icon="phone"

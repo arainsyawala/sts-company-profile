@@ -8,12 +8,6 @@ export const company = {
   phones: [
     {
       id: 'primary',
-      display: '0812-8080-6155',
-      intl: '6281280806155',
-      whatsapp: true,
-    },
-    {
-      id: 'secondary',
       display: '0857-1859-7278',
       intl: '6285718597278',
       whatsapp: true,

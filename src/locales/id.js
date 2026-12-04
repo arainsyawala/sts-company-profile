@@ -85,8 +85,7 @@ export default {
     heading: 'Diskusikan Kebutuhan Proyek atau Kirim Gambar Kerja',
     subheading:
       'Hubungi langsung Bapak Agus Jumadi melalui WhatsApp atau telepon untuk konsultasi cepat, jadwal survey, maupun permintaan penawaran harga (RFQ).',
-    waPrimaryTitle: 'WhatsApp & Telepon 1',
-    waSecondaryTitle: 'WhatsApp & Telepon 2',
+    waTitle: 'WhatsApp & Telepon',
     chatWa: 'Chat WhatsApp',
     callNow: 'Panggil',
     emailTitle: 'Email (RFQ & Gambar Kerja)',

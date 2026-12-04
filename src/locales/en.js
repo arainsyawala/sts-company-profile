@@ -85,8 +85,7 @@ export default {
     heading: 'Discuss Your Project or Send Technical Drawings',
     subheading:
       'Reach Mr. Agus Jumadi directly via WhatsApp or phone for quick consultation, site survey scheduling, or formal quotation requests (RFQ).',
-    waPrimaryTitle: 'WhatsApp & Phone 1',
-    waSecondaryTitle: 'WhatsApp & Phone 2',
+    waTitle: 'WhatsApp & Phone',
     chatWa: 'WhatsApp Chat',
     callNow: 'Call',
     emailTitle: 'Email (RFQ & Drawings)',

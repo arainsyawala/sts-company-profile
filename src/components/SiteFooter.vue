@@ -6,11 +6,11 @@
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
             <img
-              src="/logo-mark.svg"
+              src="/logo.png"
               alt=""
               width="36"
               height="36"
-              class="w-9 h-9 rounded-lg bg-white p-0.5"
+              class="w-9 h-9 rounded-full bg-white p-0.5 object-contain"
             />
             <span class="font-extrabold text-base tracking-wide text-white">
               {{ company.name }}
