@@ -1,46 +1,85 @@
 <template>
-  <div id="about" class="py-20 bg-white">
+  <section
+    id="tentang"
+    aria-labelledby="about-title"
+    class="py-16 sm:py-20 bg-brand-mist/40 border-b border-slate-200"
+  >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="lg:text-center mb-12">
-        <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">About Us</h2>
-        <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-          Your Trusted Partner in Engineering
-        </p>
-      </div>
-
-      <div class="mt-10 lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-        <!-- Text Content -->
-        <div class="space-y-6">
-          <p class="text-lg text-gray-700 leading-relaxed">
-            <strong class="text-gray-900 font-semibold">CV. SURYA TERANG SEJAHTERA</strong> is a leading company specializing in <span class="text-blue-700 font-medium">engineering and fabrication</span>, proudly based in Cimuning-Bekasi. We have established ourselves as a dependable partner for various industrial sectors.
-          </p>
-          
-          <p class="text-lg text-gray-700 leading-relaxed">
-            Our primary mission is to <strong class="text-gray-900 font-semibold">replace imported goods with high-quality local products</strong>. By doing so, we not only support the domestic economy but also provide more accessible, cost-effective, and equally superior alternatives to our clients.
-          </p>
-
-          <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mt-6 rounded-r-md">
-            <p class="text-blue-800 font-medium text-lg">
-              "We are dedicated to acting as a reliable solution partner for all your industrial needs, ensuring quality, precision, and excellence in every project."
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Text & Legalitas -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-steel">
+              {{ t('about.eyebrow') }}
             </p>
+            <h2
+              id="about-title"
+              class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight"
+            >
+              {{ t('about.heading') }}
+            </h2>
+          </div>
+
+          <p class="text-base text-slate-700 leading-relaxed">
+            {{ t('about.p1') }}
+          </p>
+
+          <p class="text-base text-slate-700 leading-relaxed">
+            {{ t('about.p2') }}
+          </p>
+
+          <blockquote class="border-l-4 border-brand-steel bg-white p-4 rounded-r-lg text-sm sm:text-base font-medium text-brand-navy shadow-sm">
+            "{{ t('about.quote') }}"
+          </blockquote>
+
+          <!-- Legal & Service Area Box -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              {{ t('about.legalTitle') }}
+            </h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt class="text-slate-500">{{ t('about.legalEntityLabel') }}</dt>
+                <dd class="font-semibold text-brand-navy mt-0.5">{{ t('about.legalEntityValue') }}</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500">{{ t('about.npwpLabel') }}</dt>
+                <dd class="font-mono font-semibold text-brand-navy mt-0.5">{{ company.npwp }}</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500">{{ t('about.picLabel') }}</dt>
+                <dd class="font-semibold text-brand-navy mt-0.5">{{ company.contactPerson }}</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500">{{ t('about.areaLabel') }}</dt>
+                <dd class="font-semibold text-brand-navy mt-0.5">{{ pick(company.serviceArea) }}</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
-        <!-- Image / Graphics Placeholder -->
-        <div class="mt-10 lg:mt-0 relative">
-          <div class="absolute inset-0 bg-blue-100 transform skew-y-3 sm:skew-y-0 sm:-rotate-3 sm:rounded-3xl"></div>
-          <div class="relative bg-white shadow-lg rounded-2xl p-8 border border-gray-100 flex flex-col items-center justify-center min-h-[300px]">
-            <svg class="h-24 w-24 text-blue-500 mb-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-            </svg>
-            <h3 class="text-xl font-bold text-gray-900 text-center mb-2">Quality & Innovation</h3>
-            <p class="text-gray-500 text-center">Delivering excellence from Cimuning-Bekasi to the nation.</p>
+        <!-- Real Workshop/On-Site Photo -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-md">
+            <img
+              src="/images/projects/balancing-impeller.webp"
+              :alt="t('about.imageAlt')"
+              width="450"
+              height="314"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover"
+            />
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
+import { company } from '../data/company';
+import { useI18n } from '../i18n';
+
+const { t, pick } = useI18n();
 </script>

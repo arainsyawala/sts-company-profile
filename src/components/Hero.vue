@@ -1,76 +1,89 @@
 <template>
-  <div class="relative bg-blue-900 overflow-hidden">
-    <div class="max-w-7xl mx-auto">
-      <div class="relative z-10 pb-8 bg-blue-900 sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
-        <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
-          <div class="sm:text-center lg:text-left">
-            <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl">
-              <span class="block text-blue-300 text-2xl sm:text-3xl md:text-4xl mb-2">Welcome to</span>
-              <span class="block xl:inline">CV. SURYA TERANG SEJAHTERA</span>
-            </h1>
-            <p class="mt-4 text-base text-blue-200 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-              Your reliable partner for industrial solutions. We provide professional services tailored to your needs.
-            </p>
-            
-            <div class="mt-8 bg-blue-800/50 p-6 rounded-lg backdrop-blur-sm border border-blue-700/50">
-              <h2 class="text-xl font-semibold text-white mb-4">Our Main Services:</h2>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-blue-100">
-                <li class="flex items-center">
-                  <svg class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  General Contractor
-                </li>
-                <li class="flex items-center">
-                  <svg class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Trading
-                </li>
-                <li class="flex items-center">
-                  <svg class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Air Pollution Control
-                </li>
-                <li class="flex items-center">
-                  <svg class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Maintenance
-                </li>
-                <li class="flex items-center">
-                  <svg class="h-5 w-5 text-blue-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Engineering
-                </li>
-              </ul>
-            </div>
+  <section
+    aria-labelledby="hero-title"
+    class="bg-brand-navy bg-blueprint text-white border-b border-slate-800"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Text Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-blue-300 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5">
+            {{ t('hero.eyebrow') }}
+          </p>
 
-            <div class="mt-8 sm:flex sm:justify-center lg:justify-start">
-              <div class="rounded-md shadow">
-                <a href="#about" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-900 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10">
-                  Learn More About Us
-                </a>
-              </div>
+          <h1
+            id="hero-title"
+            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white"
+          >
+            {{ t('hero.title') }}
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            {{ t('hero.subtitle') }}
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <ContactButton
+              :href="waLink(primaryPhone.intl, t('hero.waGreeting'))"
+              variant="whatsapp"
+              size="lg"
+            >
+              {{ t('hero.ctaWa') }}
+            </ContactButton>
+
+            <a
+              :href="telLink(primaryPhone.intl)"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-base font-semibold rounded-lg border border-white/25 bg-white/10 text-white hover:bg-white/20 transition-colors"
+            >
+              <Icon name="phone" size-class="w-4 h-4 shrink-0" />
+              <span>{{ t('hero.ctaTel') }}: {{ primaryPhone.display }}</span>
+            </a>
+          </div>
+
+          <!-- Trust Strip -->
+          <ul class="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-200">
+            <li
+              v-for="(item, idx) in t('hero.trust')"
+              :key="idx"
+              class="flex items-center gap-2"
+            >
+              <Icon name="check" size-class="w-4 h-4 text-blue-300 shrink-0" />
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Real Project Photo -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-xl overflow-hidden border border-white/15 bg-slate-900 shadow-2xl">
+            <img
+              src="/images/projects/dust-collector.webp"
+              :alt="t('hero.heroImageAlt')"
+              width="307"
+              height="252"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover"
+            />
+            <div class="px-4 py-3 bg-brand-navy/90 border-t border-white/10 flex items-center justify-between text-xs text-slate-200">
+              <span class="font-semibold">Dust Collector &amp; Ducting System</span>
+              <span class="text-blue-300 font-mono">Cimuning, Bekasi</span>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
-    
-    <!-- Background Decoration -->
-    <div class="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-      <div class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full bg-blue-800 opacity-50 flex items-center justify-center">
-        <!-- Optional: Replace with an actual image related to engineering/fabrication later -->
-        <svg class="w-48 h-48 text-blue-900" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M19.938 8H21a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1.062A8.001 8.001 0 0 1 12 23v-2a6 6 0 0 0 6-6h-2l2.5-5L21 15h-2a6.005 6.005 0 0 0-5.765 4.542l-1.923-.553A8.002 8.002 0 0 1 19.938 8zM3.062 16H2a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1.062A8.001 8.001 0 0 1 12 1v2a6 6 0 0 0-6 6h2L3.5 14 1 9h2a6.005 6.005 0 0 0 5.765-4.542l1.923.553A8.002 8.002 0 0 1 3.062 16z" />
-        </svg>
-      </div>
-    </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
+import { company } from '../data/company';
+import { useI18n } from '../i18n';
+import { waLink, telLink } from '../utils/contact';
+import ContactButton from './ContactButton.vue';
+import Icon from './Icon.vue';
+
+const { t } = useI18n();
+const primaryPhone = company.phones[0];
 </script>
