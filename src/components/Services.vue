@@ -20,15 +20,14 @@
         </p>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap gap-2 mb-10" role="tablist" :aria-label="t('services.eyebrow')">
+      <!-- Category Filter Group -->
+      <div class="flex flex-wrap gap-2 mb-10" role="group" :aria-label="t('services.eyebrow')">
         <button
           type="button"
-          role="tab"
-          :aria-selected="activeCategory === 'all'"
+          :aria-pressed="activeCategory === 'all'"
           @click="activeCategory = 'all'"
           :class="[
-            'min-h-[40px] px-4 py-2 rounded-lg text-sm font-semibold transition-colors border',
+            'min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold transition-colors border',
             activeCategory === 'all'
               ? 'bg-brand-navy text-white border-brand-navy'
               : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50',
@@ -41,11 +40,10 @@
           v-for="cat in serviceCategories"
           :key="cat.id"
           type="button"
-          role="tab"
-          :aria-selected="activeCategory === cat.id"
+          :aria-pressed="activeCategory === cat.id"
           @click="activeCategory = cat.id"
           :class="[
-            'min-h-[40px] px-4 py-2 rounded-lg text-sm font-semibold transition-colors border',
+            'min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold transition-colors border',
             activeCategory === cat.id
               ? 'bg-brand-navy text-white border-brand-navy'
               : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50',

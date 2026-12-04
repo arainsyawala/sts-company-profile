@@ -43,18 +43,26 @@
                 <dd class="font-semibold text-brand-navy mt-0.5">{{ t('about.legalEntityValue') }}</dd>
               </div>
               <div>
-                <dt class="text-slate-500">{{ t('about.npwpLabel') }}</dt>
-                <dd class="font-mono font-semibold text-brand-navy mt-0.5">{{ company.npwp }}</dd>
-              </div>
-              <div>
                 <dt class="text-slate-500">{{ t('about.picLabel') }}</dt>
                 <dd class="font-semibold text-brand-navy mt-0.5">{{ company.contactPerson }}</dd>
               </div>
-              <div>
+              <div class="sm:col-span-2">
                 <dt class="text-slate-500">{{ t('about.areaLabel') }}</dt>
                 <dd class="font-semibold text-brand-navy mt-0.5">{{ pick(company.serviceArea) }}</dd>
               </div>
             </dl>
+          </div>
+
+          <!-- Download Company Profile PDF -->
+          <div class="pt-1">
+            <a
+              :href="company.companyProfilePdf"
+              download="CV-Surya-Terang-Sejahtera-Company-Profile.pdf"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-lg bg-brand-navy text-white text-sm sm:text-base font-semibold hover:bg-slate-800 transition-colors shadow-sm"
+            >
+              <Icon name="download" size-class="w-4 h-4 shrink-0" />
+              <span>{{ t('about.downloadPdf') }}</span>
+            </a>
           </div>
         </div>
 
@@ -80,6 +88,7 @@
 <script setup>
 import { company } from '../data/company';
 import { useI18n } from '../i18n';
+import Icon from './Icon.vue';
 
 const { t, pick } = useI18n();
 </script>

@@ -1,6 +1,9 @@
 const addressText =
   'Jl. Kedaung Gang Tengah No. 76, Kel. Cimuning, Kec. Mustika Jaya, Kota Bekasi, Jawa Barat';
 
+const mapsQuery =
+  'IGS Filtration, Jl. Kedaung Gang Tengah No. 76, Cimuning, Mustika Jaya, Kota Bekasi';
+
 export const company = {
   name: 'CV. Surya Terang Sejahtera',
   shortName: 'CV. STS',
@@ -15,9 +18,9 @@ export const company = {
   ],
   email: 'suryaterangsejahtera@gmail.com',
   address: addressText,
-  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText)}`,
-  mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(addressText)}&output=embed`,
-  npwp: '96.265.978.5-432.000',
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`,
+  mapsEmbedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&output=embed`,
+  companyProfilePdf: '/CV-Surya-Terang-Sejahtera-Company-Profile.pdf',
   // TODO: Konfirmasi jam operasional resmi workshop
   hours: {
     id: 'Senin–Sabtu, 08.00–17.00 WIB',

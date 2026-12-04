@@ -5,6 +5,7 @@
     <Services />
     <ProcessSteps />
     <About />
+    <FaqSection />
     <ContactSection />
   </div>
 </template>
@@ -15,5 +16,6 @@ import Clients from '../components/Clients.vue';
 import Services from '../components/Services.vue';
 import ProcessSteps from '../components/ProcessSteps.vue';
 import About from '../components/About.vue';
+import FaqSection from '../components/FaqSection.vue';
 import ContactSection from '../components/ContactSection.vue';
 </script>

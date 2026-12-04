@@ -4,11 +4,14 @@ export default {
     services: 'Services',
     process: 'Process',
     about: 'About',
+    faq: 'FAQ',
     contact: 'Contact',
     whatsapp: 'WhatsApp',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
     langLabel: 'Language selector',
+    mainAria: 'Main navigation',
+    mobileAria: 'Mobile navigation',
   },
   hero: {
     eyebrow: 'Fabrication & Air Pollution Control · Bekasi',
@@ -24,6 +27,7 @@ export default {
       'Serving Greater Jakarta plants',
     ],
     heroImageAlt: 'Industrial Dust Collector unit fabricated by CV. Surya Terang Sejahtera',
+    imageCaption: 'Dust Collector & Ducting System',
   },
   clients: {
     heading: 'Trusted by Manufacturing Companies',
@@ -75,10 +79,37 @@ export default {
     legalTitle: 'Company & Service Coverage',
     legalEntityLabel: 'Legal Entity',
     legalEntityValue: 'CV. Surya Terang Sejahtera',
-    npwpLabel: 'Tax ID (NPWP)',
     picLabel: 'Technical Contact',
     areaLabel: 'Service Area',
+    downloadPdf: 'Download Company Profile (PDF)',
     imageAlt: 'Technician performing on-site dynamic impeller balancing at client facility',
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    heading: 'Frequently Asked Questions',
+    subheading: 'Quick answers on site surveys, custom fabrication, and quotation requests.',
+    items: [
+      {
+        q: 'Can you conduct a plant site survey first?',
+        a: 'Yes, our technical team performs on-site surveys and measurements across Bekasi, Cikarang, Karawang, and Greater Jakarta before preparing a quotation.',
+      },
+      {
+        q: 'Do you fabricate based on technical drawings or physical samples?',
+        a: 'Yes, we manufacture new units and replacement parts from technical drawings, physical samples, or on-site field measurements.',
+      },
+      {
+        q: 'Can impeller balancing be performed on-site at our plant?',
+        a: 'Yes. We provide cleaning, repair, and on-site dynamic balancing for impellers to minimize production line downtime.',
+      },
+      {
+        q: 'Which areas does CV. Surya Terang Sejahtera serve?',
+        a: 'Our primary coverage includes Bekasi, Cikarang, Karawang, and Greater Jakarta industrial estates. For projects outside the area, please contact us via WhatsApp.',
+      },
+      {
+        q: 'How do we request an official quotation (RFQ)?',
+        a: 'Send your specifications, photos, or drawings via WhatsApp or Email. We issue formal quotations under CV. Surya Terang Sejahtera with material details and estimated lead time.',
+      },
+    ],
   },
   contact: {
     eyebrow: 'Contact Us',
@@ -97,6 +128,7 @@ export default {
     hoursLabel: 'Operating Hours',
     mapLoadBtn: 'Load Workshop Location Map',
     mapNote: 'Google Maps embed loads only after clicking the button.',
+    mapPinNote: 'Note: The workshop pin on Google Maps is currently listed under IGS Filtration.',
   },
   footer: {
     tagline:

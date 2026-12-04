@@ -19,9 +19,13 @@
           <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
             {{ t('footer.tagline') }}
           </p>
-          <p class="text-xs text-slate-400 font-mono">
-            NPWP: {{ company.npwp }}
-          </p>
+          <a
+            :href="company.companyProfilePdf"
+            download="CV-Surya-Terang-Sejahtera-Company-Profile.pdf"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 hover:text-white underline underline-offset-4"
+          >
+            {{ t('about.downloadPdf') }}
+          </a>
         </div>
 
         <!-- Navigation -->
@@ -33,6 +37,7 @@
             <li><a href="#layanan" class="hover:text-white transition-colors">{{ t('nav.services') }}</a></li>
             <li><a href="#proses" class="hover:text-white transition-colors">{{ t('nav.process') }}</a></li>
             <li><a href="#tentang" class="hover:text-white transition-colors">{{ t('nav.about') }}</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">{{ t('nav.faq') }}</a></li>
             <li><a href="#kontak" class="hover:text-white transition-colors">{{ t('nav.contact') }}</a></li>
           </ul>
         </div>

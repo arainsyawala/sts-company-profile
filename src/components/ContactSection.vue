@@ -148,6 +148,9 @@
             <p class="text-xs text-slate-300">
               {{ t('contact.mapNote') }}
             </p>
+            <p class="text-xs text-amber-200/90">
+              {{ t('contact.mapPinNote') }}
+            </p>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigasi utama">
+        <nav class="hidden lg:flex items-center gap-6" :aria-label="t('nav.mainAria')">
           <a
             v-for="link in navLinks"
             :key="link.href"
@@ -30,7 +30,7 @@
         </nav>
 
         <!-- Desktop Actions + Language Toggle -->
-        <div class="hidden md:flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-3">
           <div
             class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50"
             role="group"
@@ -41,7 +41,7 @@
               :aria-pressed="locale === 'id'"
               @click="setLocale('id')"
               :class="[
-                'px-2.5 py-1 text-xs font-bold rounded-md transition-colors min-h-[32px]',
+                'px-3 py-1.5 text-xs font-bold rounded-md transition-colors min-h-[40px] min-w-[40px]',
                 locale === 'id' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:text-brand-navy',
               ]"
             >
@@ -52,7 +52,7 @@
               :aria-pressed="locale === 'en'"
               @click="setLocale('en')"
               :class="[
-                'px-2.5 py-1 text-xs font-bold rounded-md transition-colors min-h-[32px]',
+                'px-3 py-1.5 text-xs font-bold rounded-md transition-colors min-h-[40px] min-w-[40px]',
                 locale === 'en' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:text-brand-navy',
               ]"
             >
@@ -77,8 +77,8 @@
           </ContactButton>
         </div>
 
-        <!-- Mobile Controls -->
-        <div class="flex md:hidden items-center gap-2">
+        <!-- Mobile & Tablet Controls -->
+        <div class="flex lg:hidden items-center gap-2">
           <a
             :href="waLink(primaryPhone.intl, t('hero.waGreeting'))"
             target="_blank"
@@ -90,6 +90,7 @@
           </a>
 
           <button
+            ref="menuBtnRef"
             type="button"
             class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-brand-navy hover:bg-slate-50"
             :aria-expanded="menuOpen"
@@ -103,13 +104,13 @@
       </div>
     </div>
 
-    <!-- Mobile Disclosure Panel -->
+    <!-- Mobile & Tablet Disclosure Panel -->
     <div
       v-if="menuOpen"
       id="mobile-nav-panel"
-      class="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3"
+      class="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3"
     >
-      <nav class="flex flex-col space-y-1" aria-label="Navigasi mobile">
+      <nav class="flex flex-col space-y-1" :aria-label="t('nav.mobileAria')">
         <a
           v-for="link in navLinks"
           :key="link.href"
@@ -132,7 +133,7 @@
             :aria-pressed="locale === 'id'"
             @click="setLocale('id')"
             :class="[
-              'px-3 py-1.5 text-xs font-bold rounded-md min-h-[36px]',
+              'px-3.5 py-2 text-xs font-bold rounded-md min-h-[44px]',
               locale === 'id' ? 'bg-brand-navy text-white' : 'text-slate-600',
             ]"
           >
@@ -143,7 +144,7 @@
             :aria-pressed="locale === 'en'"
             @click="setLocale('en')"
             :class="[
-              'px-3 py-1.5 text-xs font-bold rounded-md min-h-[36px]',
+              'px-3.5 py-2 text-xs font-bold rounded-md min-h-[44px]',
               locale === 'en' ? 'bg-brand-navy text-white' : 'text-slate-600',
             ]"
           >
@@ -174,17 +175,20 @@ import Icon from './Icon.vue';
 const { locale, setLocale, t } = useI18n();
 const primaryPhone = company.phones[0];
 const menuOpen = ref(false);
+const menuBtnRef = ref(null);
 
 const navLinks = [
   { href: '#layanan', key: 'nav.services' },
   { href: '#proses', key: 'nav.process' },
   { href: '#tentang', key: 'nav.about' },
+  { href: '#faq', key: 'nav.faq' },
   { href: '#kontak', key: 'nav.contact' },
 ];
 
 function onKeydown(e) {
   if (e.key === 'Escape' && menuOpen.value) {
     menuOpen.value = false;
+    menuBtnRef.value?.focus();
   }
 }
 

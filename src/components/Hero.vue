@@ -67,7 +67,7 @@
               class="w-full aspect-[4/3] object-cover"
             />
             <div class="px-4 py-3 bg-brand-navy/90 border-t border-white/10 flex items-center justify-between text-xs text-slate-200">
-              <span class="font-semibold">Dust Collector &amp; Ducting System</span>
+              <span class="font-semibold">{{ t('hero.imageCaption') }}</span>
               <span class="text-blue-300 font-mono">Cimuning, Bekasi</span>
             </div>
           </div>
